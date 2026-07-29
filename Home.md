@@ -1,5 +1,9 @@
 # silicon-hdl
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 **Deduplicated, Vivado-ready SystemVerilog monorepo for neuromorphic / SNN FPGA primitives.**
 
 **Target:** Digilent Basys 3 (Artix-7 `xc7a35tcpg236-1`) | **License:** MIT OR Apache-2.0

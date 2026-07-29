@@ -1,5 +1,9 @@
 # Memory Init (Q8.8 `.mem`)
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 **Path:** `spikenaut-core-sv/mem/` — see `mem/README.md`.
 
 ## Active profile: `merged_v2`

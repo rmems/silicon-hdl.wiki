@@ -1,5 +1,9 @@
 # Deduplication Guardian
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 **Enforcement:** `.github/workflows/dedup-guardian.yml` + `scripts/dedup_guardian.py`
 
 Ensures each SNN/bridge module appears **exactly once** as a `module` definition (no copies in SoC or demos).

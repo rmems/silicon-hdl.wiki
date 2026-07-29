@@ -1,5 +1,9 @@
 # SoC and Demos
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 ## `spikenaut_soc_basys3_top` (lib_soc)
 
 **File:** `spikenaut-soc-sv/rtl/Basys3_Top.sv`

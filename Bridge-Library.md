@@ -1,5 +1,9 @@
 # Bridge Library (lib_bridge)
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 **Path:** `spikenaut-bridge-sv/rtl/`  
 **Host contract:** [docs/interface-alignment.md](https://github.com/Limen-Neural/silicon-hdl/blob/main/docs/interface-alignment.md)
 
