@@ -1,0 +1,24 @@
+# Synapse Link (lib_synapse)
+
+## `SynapseRouter`
+
+**Path:** `synapse-link-hdl/src/SynapseRouter.sv`
+
+Address-event representation (AER) router: parameterized `NEURON_ADDR_WIDTH` (default 8). Address-only (no data payload width). Currently a registered pass-through of `src_addr`/`src_valid` → `dst_addr`/`dst_valid` (extensible routing fabric placeholder).
+
+## Demo
+
+See [SoC and Demos](SoC-and-Demos) for `synapse_demo_basys3_top`.
+
+## Related
+
+- [Architecture](Architecture)
+
+
+---
+
+*Last updated: July 29, 2026*
+*Updated by: Grok Build: Grok 4.5*
+*Package tip reference: `363bd74` (main)*
+*Cubic wiki outline: [page-home](https://www.cubic.dev/wiki/Limen-Neural/silicon-hdl?page=page-home)*
+
