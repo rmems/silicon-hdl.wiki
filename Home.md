@@ -7,16 +7,17 @@
 **Deduplicated, Vivado-ready SystemVerilog monorepo for neuromorphic / SNN FPGA primitives.**
 
 **Target:** Digilent Basys 3 (Artix-7 `xc7a35tcpg236-1`) | **License:** MIT OR Apache-2.0
+| **Current version:** 0.2.0 (2026-09-14, changelogged in-repo; no GitHub Release published yet)
 
-Canonical RTL for LIF + weight/param RAMs + STDP, on-chip UART bridge, thin board tops, AER router demo, Verilator/Vivado tooling, and a **Deduplication Guardian**. Host export/UART client lives in **[silicon-bridge](https://github.com/Limen-Neural/silicon-bridge)** — not here.
+Canonical RTL for LIF + weight/param RAMs + STDP, on-chip UART bridge, thin board tops, AER router demo, Verilator/Vivado tooling, and a **Deduplication Guardian**. Host export/UART client lives in **[silicon-bridge](https://github.com/rmems/silicon-bridge)** — not here.
 
 ## Libraries
 
 | Lib | Path | Contents |
 |-----|------|----------|
-| **lib_core** | `spikenaut-core-sv/` | `LifNeuron`, `WeightRam`, `NeuronParamRam`, `StdpController` |
+| **lib_core** | `spikenaut-core-sv/` | `LifNeuron`, `LifNeuronArray`, `WeightRam`, `NeuronParamRam`, `OutputLayer`, `StdpController` |
 | **lib_bridge** | `spikenaut-bridge-sv/` | `UartRx`, `UartTx`, `SiliconBridge` |
-| **lib_soc** | `spikenaut-soc-sv/` | `spikenaut_soc_basys3_top` only |
+| **lib_soc** | `spikenaut-soc-sv/` | `spikenaut_soc_basys3_top`, `SocProtocolFsm`, `SocStatusLeds` |
 | **lib_synapse** | `synapse-link-hdl/` | `SynapseRouter` + `synapse_demo_basys3_top` |
 
 Compile order: **bridge → core → soc / synapse**. No duplicate module definitions (guardian-enforced).
@@ -32,10 +33,10 @@ Compile order: **bridge → core → soc / synapse**. No duplicate module defini
 | [FPGA Platform](FPGA-Platform) | Basys 3 |
 | [Core Library](Core-Library) | lib_core modules |
 | [Bridge Library](Bridge-Library) | UART / SiliconBridge |
-| [SoC and Demos](SoC-and-Demos) | Tops |
+| [SoC and Demos](SoC-and-Demos) | Tops + host protocol FSM |
 | [Synapse Link](Synapse-Link) | AER router |
-| [Memory Init](Memory-Init) | Q8.8 `$readmemh` |
-| [Build and Simulation](Build-and-Simulation) | TCL / Verilator |
+| [Memory Init](Memory-Init) | Signed Q8.8 `$readmemh` + golden vectors |
+| [Build and Simulation](Build-and-Simulation) | TCL / Verilator / drift gates |
 | [Deduplication Guardian](Deduplication-Guardian) | Dupe radar |
 | [CI and Quality](CI-and-Quality) | Workflows |
 | [Ecosystem](Ecosystem) | Host stack |
@@ -48,6 +49,9 @@ Compile order: **bridge → core → soc / synapse**. No duplicate module defini
 vivado -mode batch -source scripts/build_soc.tcl
 vivado -mode batch -source scripts/sim_core.tcl
 
+# Free-runner quality gate
+./scripts/quality.sh
+
 # Dedup
 python scripts/dedup_guardian.py
 ```
@@ -59,8 +63,7 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `363bd74` (main)*
+*Last updated: September 16, 2026*
+*Updated by: KAI (wiki refresh)*
+*Package tip reference: `d45163f` (main)*
 *Cubic wiki outline: [page-home](https://www.cubic.dev/wiki/Limen-Neural/silicon-hdl?page=page-home)*
-

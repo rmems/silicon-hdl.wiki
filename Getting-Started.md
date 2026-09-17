@@ -18,6 +18,14 @@ Work from the **repo root** so relative `INIT_FILE` / `.mem` paths resolve.
 python scripts/dedup_guardian.py
 ```
 
+## Free-runner quality gate
+
+```bash
+./scripts/quality.sh
+```
+
+Runs the Verilator TBs, golden `--check` drift gates, dedup guardian, and pytest.
+
 ## Core simulation (Vivado batch)
 
 ```bash
@@ -35,9 +43,18 @@ Project lands under `vivado_projects/spikenaut_soc` for part `xc7a35tcpg236-1`.
 ## Quality scripts
 
 ```bash
+# golden drift gates
+python3 scripts/gen_golden_lif_vectors.py --check
+python3 scripts/gen_golden_frame_vectors.py --check
+
 # see scripts/quality.sh and pytest for guardian unit tests
 pytest tests/
 ```
+
+## Host↔SoC E2E
+
+`docs/host-soc-e2e.md` has the SiliconBridge v3.0 frame layout, golden case table,
+simulation-only and board-in-loop runbooks, and troubleshooting.
 
 ## Next
 
@@ -48,8 +65,7 @@ pytest tests/
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `363bd74` (main)*
+*Last updated: September 16, 2026*
+*Updated by: KAI (wiki refresh)*
+*Package tip reference: `d45163f` (main)*
 *Cubic wiki outline: [page-home](https://www.cubic.dev/wiki/Limen-Neural/silicon-hdl?page=page-home)*
-

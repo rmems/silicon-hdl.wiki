@@ -7,13 +7,15 @@
 | Package | Relation |
 |---------|----------|
 | **silicon-hdl** (this) | FPGA RTL / bitstream |
-| **[silicon-bridge](https://github.com/Limen-Neural/silicon-bridge)** | Host Q8.8 export, UART client, WNS parse |
+| **[silicon-bridge](https://github.com/rmems/silicon-bridge)** | Host Q8.8 export, UART client, WNS parse |
 | **neuromod** | Software neuron models |
 | **axon-encoder** | Continuous → spikes |
-| **synaptic-mesh** | Topology / delays (SW) |
+| **synaptic-wiring** | Topology / delays (SW; renamed from synaptic-mesh) |
 | **myelin-accelerator** | CUDA kernels (different tier) |
 
-Interface contract: [docs/interface-alignment.md](https://github.com/Limen-Neural/silicon-hdl/blob/main/docs/interface-alignment.md).
+Interface contract: [docs/interface-alignment.md](https://github.com/rmems/silicon-hdl/blob/main/docs/interface-alignment.md).
+
+> Post-transfer hygiene (#75): this repo is `rmems/silicon-hdl` (back from Limen-Neural); host encoder lives at `rmems/silicon-bridge`.
 
 ## Related
 
@@ -23,8 +25,7 @@ Interface contract: [docs/interface-alignment.md](https://github.com/Limen-Neura
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `363bd74` (main)*
+*Last updated: September 16, 2026*
+*Updated by: KAI (wiki refresh)*
+*Package tip reference: `d45163f` (main)*
 *Cubic wiki outline: [page-home](https://www.cubic.dev/wiki/Limen-Neural/silicon-hdl?page=page-home)*
-
