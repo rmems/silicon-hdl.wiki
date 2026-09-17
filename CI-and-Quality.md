@@ -14,7 +14,7 @@
 
 **Branch protection does not guard Vivado CI:** re-measured 2026-09-14 (#87/#101) — `main` is `protected: false` with no rulesets, so a direct push still runs repo scripts on the Vivado workstation with no review gate. Recommended follow-ups are listed in `AGENTS.md`, not claimed as enabled.
 
-No Qodana (membership expired/removed), no DeepSource analyzers, and no Docker publish path in this repo's workflows (Docker Vivado is deferred, issue #13) — this page claims only what `.github/workflows/` shows.
+No Qodana (membership expired/removed), no DeepSource analyzers, and no Docker path in this repo's workflows — Vivado CI runs on a self-hosted runner with a local Vivado install (closed issue #12); the earlier Docker-image proposal (issue #13) was closed in favor of that approach — this page claims only what `.github/workflows/` shows.
 
 Local: `scripts/quality.sh` (free-stack entrypoint; `--vivado` optional), pytest (`tests/`: dedup guardian, golden frame/LIF vectors), `scripts/check_wns.py` timing gate, golden `--check` drift gates, and the phased plan tracked in `docs/quality-stack-status.md` (Phase A/B done, Phase C manual smoke done).
 
