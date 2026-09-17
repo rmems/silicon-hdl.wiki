@@ -34,7 +34,7 @@ Real routed build (#86): 892 LUTs / 1660 FFs / 1.5 BRAM tiles / 0 DSPs / 36 IOBs
 
 ---
 
-*Last updated: September 16, 2026*
+*Last updated: September 17, 2026*
 *Updated by: KAI (wiki refresh)*
 *Package tip reference: `d45163f` (main)*
 *Cubic wiki outline: [page-home](https://www.cubic.dev/wiki/Limen-Neural/silicon-hdl?page=page-home)*
