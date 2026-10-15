@@ -11,7 +11,7 @@
 > weight like `0xFF00` (= −1.0) subtracts from the membrane instead of misreading as
 > a large positive. Leak decays symmetrically toward 0 from either side (clamped at 0);
 > integrate saturates at `16'h7FFF` / `16'h8000` instead of wrapping. Both `LifNeuron`
-> and `StdpController` update only when `step_en` is high.
+> and `StdpController` update only when `step_en` is high (`StdpWriteback` pulses its controllers once per logical tick, so traces still count ticks, not fabric clocks).
 
 ## Modules
 
@@ -38,11 +38,28 @@ Reduces one tick's `spike_bitmap` into **3 signed Q8.8 class scores** against `m
 
 ### `StdpController`
 
-On-chip STDP with pre/post traces; drives weight write-back (`weight_we` only on actual change, not every spike). **Classical Bi–Poo polarity since #55/#77:** pre-then-post potentiates (LTP), post-then-pre depresses (LTD). On the demo path it observes neuron 0 only and its write ports stay open — STDP writeback is still open work ([issue #70](https://github.com/rmems/silicon-hdl/issues/70)).
+On-chip STDP with pre/post traces; drives weight write-back (`weight_we` only on actual change, not every spike). **Classical Bi–Poo polarity since #55/#77:** pre-then-post potentiates (LTP), post-then-pre depresses (LTD). Since #103 it saturates a ±1 LSB step at the signed Q8.8 extremes (`16'h7FFF` / `16'h8000`), so an inhibitory weight can potentiate back toward zero instead of freezing at `16'hFFFF`. The SoC no longer instantiates a lone `StdpController`; it uses `StdpWriteback` (below).
+
+### `StdpWriteback` (new, #103, closes #70)
+
+**File:** [`spikenaut-core-sv/rtl/StdpWriteback.sv`](https://github.com/rmems/silicon-hdl/blob/ecd2f3a/spikenaut-core-sv/rtl/StdpWriteback.sv)
+
+Closed-loop STDP writeback into the single-port `WeightRam`. It instantiates **one `StdpController` per post-synaptic neuron** and owns the time-multiplexed RAM port that a single controller cannot drive. Parameters: `DATA_WIDTH=16`, `NUM_NEURONS=16`, `ADDR_WIDTH=8`, `WINDOW_WIDTH=8`.
+
+Per-tick contract (from the file header):
+
+1. `step_en` latches this tick's `pre_spike`. `input_index` is captured **only on a pre event**, so the column walk follows the originating pre channel. A later post spike, or an idle tick that defaults `input_index` to 0, cannot potentiate a different synapse.
+2. `tick_done && learn_en` starts a column snapshot: read `weight[neuron][column]` for every post neuron.
+3. One local `stdp_tick` pulses all controllers together.
+4. A handoff cycle captures each controller's `weight_we` / `weight_out` and serializes the changed weights back into `WeightRam` while the LIF PE is idle.
+
+FSM states: `ST_IDLE → ST_READ_REQ → ST_READ_CAP → ST_UPDATE → ST_HANDOFF → ST_WRITEBACK`. `learn_en` is sampled only in `ST_IDLE`. When it is low the engine stays idle and traces freeze. A walk that has started always finishes. Addressing matches `LifNeuronArray`: `addr = neuron_row * NUM_NEURONS + input_column`.
+
+In the SoC, `learn_en` is **SW14** (2FF-synced, default 0), so F1 demo weights stay at `INIT_FILE` / host `0xA5` values until you opt in. The pre column it captures is the **AER-routed** input index.
 
 ## Testbenches
 
-`spikenaut-core-sv/tb/` — unit TBs including INIT_FILE tests (`tb_WeightRam_init`, `tb_NeuronParamRam_init`), mixed-sign Dale coverage (`tb_LifNeuron`, `tb_LifNeuronArray`), golden replay TBs (`tb_LifNeuron_golden`, `tb_OutputLayer_golden`), and `tb_StdpController` locking the Bi–Poo policy.
+`spikenaut-core-sv/tb/` — unit TBs including INIT_FILE tests (`tb_WeightRam_init`, `tb_NeuronParamRam_init`), mixed-sign Dale coverage (`tb_LifNeuron`, `tb_LifNeuronArray`), golden replay TBs (`tb_LifNeuron_golden`, `tb_OutputLayer_golden`), `tb_StdpController` locking the Bi–Poo policy and the saturating ±1 step, and `tb_StdpWriteback` (drives a real `WeightRam`: learn gate, LTP writeback, originating-pre-column latch).
 
 ## Related
 
@@ -52,7 +69,7 @@ On-chip STDP with pre/post traces; drives weight write-back (`weight_we` only on
 
 ---
 
-*Last updated: September 17, 2026*
-*Updated by: KAI (wiki refresh)*
-*Package tip reference: `d45163f` (main)*
+*Last updated: October 15, 2026*
+*Updated by: Wiki Keeper (Grok Bot), refresh for AER multi-hop routing (#104) and STDP writeback (#103); earlier refresh by KAI*
+*Package tip reference: `ecd2f3a` (main)*
 *Cubic wiki outline: [page-home](https://www.cubic.dev/wiki/Limen-Neural/silicon-hdl?page=page-home)*

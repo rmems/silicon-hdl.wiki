@@ -25,7 +25,7 @@ Internal ports: `rx_data`/`rx_valid`, `tx_data`/`tx_send`/`tx_busy`.
 
 ## SiliconBridge v3.0 wire contract (application layer)
 
-Pinned by golden frame vectors (`spikenaut-core-sv/mem/golden/frame_golden_*.mem`, #64/#96): **33-byte `0xAA` request / 36-byte response / 5-byte `0xA5` RAM write** (weight/threshold/leak only). Byte count, big-endian word order, lane 0 first, bit *i* = neuron *i*, signed Q8.8. `tb_SocFrameGolden` replays every golden pair through the real `SocProtocolFsm` in both directions, idle and under bridge back-pressure, and fails if a 37th response byte appears. The output class (#72) is **not** in the frame — it stays LED-only. Full frame layout, case table, and board-in-loop runbook: [docs/host-soc-e2e.md](https://github.com/rmems/silicon-hdl/blob/main/docs/host-soc-e2e.md).
+Pinned by golden frame vectors (`spikenaut-core-sv/mem/golden/frame_golden_*.mem`, #64/#96): **33-byte `0xAA` request / 36-byte response / 5-byte `0xA5` runtime write** (targets 0 weight / 1 threshold / 2 leak / 3 AER route entry since #104; frame lengths unchanged). Byte count, big-endian word order, lane 0 first, bit *i* = neuron *i*, signed Q8.8. `tb_SocFrameGolden` replays every golden pair through the real `SocProtocolFsm` in both directions, idle and under bridge back-pressure, and fails if a 37th response byte appears. The output class (#72) is **not** in the frame — it stays LED-only. Full frame layout, case table, and board-in-loop runbook: [docs/host-soc-e2e.md](https://github.com/rmems/silicon-hdl/blob/main/docs/host-soc-e2e.md).
 
 ## Related
 
@@ -36,7 +36,7 @@ Pinned by golden frame vectors (`spikenaut-core-sv/mem/golden/frame_golden_*.mem
 
 ---
 
-*Last updated: September 17, 2026*
-*Updated by: KAI (wiki refresh)*
-*Package tip reference: `d45163f` (main)*
+*Last updated: October 15, 2026*
+*Updated by: Wiki Keeper (Grok Bot), refresh for AER multi-hop routing (#104) and STDP writeback (#103); earlier refresh by KAI*
+*Package tip reference: `ecd2f3a` (main)*
 *Cubic wiki outline: [page-home](https://www.cubic.dev/wiki/Limen-Neural/silicon-hdl?page=page-home)*

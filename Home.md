@@ -1,3 +1,5 @@
+![Banner](images/banner.jpg)
+
 # silicon-hdl
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/silicon-hdl?branch=main)
@@ -9,20 +11,28 @@
 **Deduplicated, Vivado-ready SystemVerilog monorepo for neuromorphic / SNN FPGA primitives.**
 
 **Target:** Digilent Basys 3 (Artix-7 `xc7a35tcpg236-1`) | **License:** MIT OR Apache-2.0
-| **Current version:** 0.2.0 (2026-09-14, changelogged in-repo; no GitHub Release published yet)
+| **Current version:** 0.2.0 (2026-09-14, changelogged in-repo; no GitHub Release published yet) plus **Unreleased** work on `main` @ `ecd2f3a`
 
-Canonical RTL for LIF + weight/param RAMs + STDP, on-chip UART bridge, thin board tops, AER router demo, Verilator/Vivado tooling, and a **Deduplication Guardian**. Host export/UART client lives in **[silicon-bridge](https://github.com/rmems/silicon-bridge)** — not here.
+Canonical RTL for LIF + weight/param RAMs + STDP (with opt-in writeback), on-chip UART bridge, a bounded AER route table in the main SoC, thin board tops, Verilator/Vivado tooling, and a **Deduplication Guardian**. Host export/UART client lives in **[silicon-bridge](https://github.com/rmems/silicon-bridge)** — not here.
 
 ## Libraries
 
 | Lib | Path | Contents |
 |-----|------|----------|
-| **lib_core** | `spikenaut-core-sv/` | `LifNeuron`, `LifNeuronArray`, `WeightRam`, `NeuronParamRam`, `OutputLayer`, `StdpController` |
+| **lib_core** | `spikenaut-core-sv/` | `LifNeuron`, `LifNeuronArray`, `WeightRam`, `NeuronParamRam`, `OutputLayer`, `StdpController`, `StdpWriteback` |
 | **lib_bridge** | `spikenaut-bridge-sv/` | `UartRx`, `UartTx`, `SiliconBridge` |
 | **lib_soc** | `spikenaut-soc-sv/` | `spikenaut_soc_basys3_top`, `SocProtocolFsm`, `SocStatusLeds` |
-| **lib_synapse** | `synapse-link-hdl/` | `SynapseRouter` + `synapse_demo_basys3_top` |
+| **lib_synapse** | `synapse-link-hdl/` | `AerRouteTable` (canonical, used by the main SoC) · `SynapseRouter` + `synapse_demo_basys3_top` (standalone identity demo) |
 
-Compile order: **bridge → core → soc / synapse**. No duplicate module definitions (guardian-enforced).
+Compile order: **lib_bridge + lib_core + lib_synapse → lib_soc** (the SoC top now instantiates `AerRouteTable`). No duplicate module definitions (guardian-enforced).
+
+## Since 0.2.0 (on `main`, Unreleased)
+
+| Change | PR | What it means |
+|--------|----|---------------|
+| **Bounded multi-hop AER routing** | [#104](https://github.com/rmems/silicon-hdl/pull/104) (#71 / RM-259) | New `AerRouteTable`: 16 × 16-bit `aer-route-v1` entries, up to 4 lookups, fails closed. The SoC routes the lowest active input lane before LIF and STDP. `0xA5` target 3 rewrites entries at runtime. LD3 is now a sticky `ingress_fault`. Wire frames unchanged (33 / 36 / 5 bytes). README status: **partial** (no NIR producer and no board acceptance yet). See [Synapse Link](Synapse-Link). |
+| **Closed STDP writeback (opt-in)** | [#103](https://github.com/rmems/silicon-hdl/pull/103) (closes #70) | New `StdpWriteback` writes STDP weight changes back into the single-port `WeightRam` after `tick_done`. Gated by **SW14** (default off, so F1 demo weights are unchanged). `StdpController` now saturates at `16'h7FFF` / `16'h8000`. README status: **works, opt-in**. See [Core Library](Core-Library). |
+| Fail-closed timing gate | #104 | `scripts/check_wns.py` now **fails** when the timing report is missing or WNS/WHS cannot be parsed (it used to skip). |
 
 ## Start Here
 
@@ -36,7 +46,7 @@ Compile order: **bridge → core → soc / synapse**. No duplicate module defini
 | [Core Library](Core-Library) | lib_core modules |
 | [Bridge Library](Bridge-Library) | UART / SiliconBridge |
 | [SoC and Demos](SoC-and-Demos) | Tops + host protocol FSM |
-| [Synapse Link](Synapse-Link) | AER router |
+| [Synapse Link](Synapse-Link) | `AerRouteTable` (aer-route-v1) + demo `SynapseRouter` |
 | [Memory Init](Memory-Init) | Signed Q8.8 `$readmemh` + golden vectors |
 | [Build and Simulation](Build-and-Simulation) | TCL / Verilator / drift gates |
 | [Deduplication Guardian](Deduplication-Guardian) | Dupe radar |
@@ -56,6 +66,9 @@ vivado -mode batch -source scripts/sim_core.tcl
 
 # Dedup
 python scripts/dedup_guardian.py
+
+# AER route image drift gate
+python3 scripts/gen_aer_route_vectors.py --check
 ```
 
 ## License
@@ -65,7 +78,7 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: September 17, 2026*
-*Updated by: KAI (wiki refresh)*
-*Package tip reference: `d45163f` (main)*
+*Last updated: October 15, 2026*
+*Updated by: Wiki Keeper (Grok Bot), refresh for AER multi-hop routing (#104) and STDP writeback (#103); earlier refresh by KAI*
+*Package tip reference: `ecd2f3a` (main)*
 *Cubic wiki outline: [page-home](https://www.cubic.dev/wiki/Limen-Neural/silicon-hdl?page=page-home)*

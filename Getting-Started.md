@@ -24,7 +24,7 @@ python scripts/dedup_guardian.py
 ./scripts/quality.sh
 ```
 
-Runs the Verilator TBs, golden `--check` drift gates, dedup guardian, and pytest.
+Runs the Verilator TBs (including `tb_StdpWriteback` and `tb_AerRouteTable`), golden and AER-route `--check` drift gates, dedup guardian, and pytest.
 
 ## Core simulation (Vivado batch)
 
@@ -65,7 +65,7 @@ simulation-only and board-in-loop runbooks, and troubleshooting.
 
 ---
 
-*Last updated: September 17, 2026*
-*Updated by: KAI (wiki refresh)*
-*Package tip reference: `d45163f` (main)*
+*Last updated: October 15, 2026*
+*Updated by: Wiki Keeper (Grok Bot), refresh for AER multi-hop routing (#104) and STDP writeback (#103); earlier refresh by KAI*
+*Package tip reference: `ecd2f3a` (main)*
 *Cubic wiki outline: [page-home](https://www.cubic.dev/wiki/Limen-Neural/silicon-hdl?page=page-home)*

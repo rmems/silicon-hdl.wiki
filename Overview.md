@@ -4,7 +4,7 @@
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
-Wiki map for **rmems/silicon-hdl**, grounded in package `main` @ `d45163f` (2026-09-14).
+Wiki map for **rmems/silicon-hdl**, grounded in package `main` @ `ecd2f3a` (2026-09-21).
 
 > Post-transfer hygiene: this repo moved Limen-Neural → rmems (#75). Wiki links
 > point at the current owner; historic Cubic links are kept as-is.
@@ -18,7 +18,7 @@ FPGA / SystemVerilog home for SNN primitives, on-chip UART transport, and Basys 
 
 ## Learning-field note
 
-README positions this tree as a **practice ground** on the HDL curve (AI-assisted, iterative). Expect sharp edges; corrections welcome. The README's "What works on `main`" maturity table (works / partial / not wired, pinned per release) is the canonical honesty record — see [SoC and Demos](SoC-and-Demos).
+README positions this tree as a **practice ground** on the HDL curve (AI-assisted, iterative). Expect sharp edges; corrections welcome. The README's "What this tree implements" maturity table (works / partial / not wired, pinned per release) is the canonical honesty record — see [SoC and Demos](SoC-and-Demos).
 
 ## Cubic → GitHub page map
 
@@ -32,7 +32,14 @@ README positions this tree as a **practice ground** on the HDL curve (AI-assiste
 | Verilator / TB / Vivado / CI / XDC | Build and Simulation, CI, FPGA Platform |
 | Adding modules / demos | Repository Layout, SoC and Demos |
 
-## Recent mainline (since the July 29 wiki freeze)
+## Since 0.2.0 (Unreleased on `main`)
+
+| Change | Notes |
+|--------|--------|
+| **Bounded multi-hop AER routing (#104, #71 / RM-259)** | `AerRouteTable` in lib_synapse (16 × `aer-route-v1`, `MAX_HOPS=4`, fail-closed). Main SoC routes the lowest active lane before LIF/STDP; `0xA5` target 3; sticky `ingress_fault` on LD3; non-NIR identity image + drift gate; `check_wns.py` fail-closed. README: **partial** |
+| **STDP writeback closed (#103, closes #70)** | `StdpWriteback` (one `StdpController` per post neuron) writes into `WeightRam` after `tick_done`; SW14 opt-in; `StdpController` saturates at `16'h7FFF` / `16'h8000`. README: **works, opt-in** |
+
+## Recent mainline (July 29 wiki freeze → 0.2.0)
 
 | Change | Notes |
 |--------|--------|
@@ -47,13 +54,13 @@ README positions this tree as a **practice ground** on the HDL curve (AI-assiste
 | Phase C board smoke (#68) | One-time heartbeat smoke PASS 2026-09-13 (LED0 blink, DONE high) — not a UART session |
 | Resource budget refresh (#86) | Real routed build: 892 LUTs / 1660 FFs / 1.5 BRAM / 0 DSPs / 36 IOBs; WNS +1.230 ns, WHS +0.106 ns |
 | `ASYNC_REG` on synchronizers (#85) | UartRx 2FF pair (and `sw` pair) declared; synthesis packs adjacent slices |
-| STDP polarity fix (#55/#77) | Classical Bi–Poo (pre-then-post LTP, post-then-pre LTD); STDP gated by `step_en`; writeback stays open (#70) |
+| STDP polarity fix (#55/#77) | Classical Bi–Poo (pre-then-post LTP, post-then-pre LTD); STDP gated by `step_en` |
 | `LifNeuronArray` connectivity doc (#92) | Row-major: row *n* = neuron *n*'s incoming weights from 16 external channels; columns 5–15 structurally zero |
 
 
 ---
 
-*Last updated: September 17, 2026*
-*Updated by: KAI (wiki refresh)*
-*Package tip reference: `d45163f` (main)*
+*Last updated: October 15, 2026*
+*Updated by: Wiki Keeper (Grok Bot), refresh for AER multi-hop routing (#104) and STDP writeback (#103); earlier refresh by KAI*
+*Package tip reference: `ecd2f3a` (main)*
 *Cubic wiki outline: [page-home](https://www.cubic.dev/wiki/Limen-Neural/silicon-hdl?page=page-home)*
