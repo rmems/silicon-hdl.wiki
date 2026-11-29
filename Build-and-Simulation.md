@@ -2,8 +2,6 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 ## Vivado TCL
 
 | Script | Role |
@@ -41,10 +39,10 @@ All three are wired into `scripts/quality.sh`, `sim.yml`, and their `tests/test_
 - [CI and Quality](CI-and-Quality)
 - [FPGA Platform](FPGA-Platform)
 
-
 ---
 
 *Last updated: October 15, 2026*
-*Updated by: Wiki Keeper (Grok Bot), refresh for AER multi-hop routing (#104) and STDP writeback (#103); earlier refresh by KAI*
 *Package tip reference: `ecd2f3a` (main)*
 *Cubic wiki outline: [page-home](https://www.cubic.dev/wiki/Limen-Neural/silicon-hdl?page=page-home)*
+
+See [NIR/AER bundle and replay](NIR-AER-Bundle-and-Replay) for the bridge-produced route-table fixture.
