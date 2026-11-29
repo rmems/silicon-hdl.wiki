@@ -1,10 +1,10 @@
-![Banner](images/banner.jpg)
-
 # silicon-hdl
 
-[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/silicon-hdl?branch=main)
+![An orderly field of reusable logic cells and clock traces on a generic FPGA layout, no labeled pins](assets/wiki-cover.png)
 
-![Wiki hero](assets/hero-16x9.jpg)
+*Wiki cover illustration by Codex (OpenAI).*
+
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/silicon-hdl?branch=main)
 
 **Deduplicated, Vivado-ready SystemVerilog monorepo for neuromorphic / SNN FPGA primitives.**
 
